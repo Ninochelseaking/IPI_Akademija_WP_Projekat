@@ -10,20 +10,67 @@ body {
     min-height: 100vh;
 }
 
-header, article, footer {
+header, nav, article, footer {
     width: 100%;
     box-sizing: border-box;
 }
 
 header {
-    background-color: #0d1117;
+    background-color: #02244f;
     border-top: 4px solid #034694;
-    border-bottom: 1px solid #30363d;
     padding: 15px 5%;
 }
 
 header img {
     max-height: 70px;
+}
+
+nav {
+    background-color: #05438a;
+    padding: 0 5%;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav > ul > li {
+    display: inline-block;
+    position: relative;
+}
+
+nav a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 18px;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.aktivan {
+    background-color: #022f66;
+}
+
+.podmeni {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #022f66;
+    min-width: 195px;
+    z-index: 100;
+}
+
+.podmeni li {
+    display: block;
+    border-top: 1px solid #0a4a99;
+}
+
+.padajuci:hover .podmeni {
+    display: block;
 }
 
 article {
