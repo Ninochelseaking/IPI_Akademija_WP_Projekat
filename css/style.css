@@ -19,6 +19,7 @@ header {
     background-color: #02244f;
     border-top: 4px solid #034694;
     padding: 15px 5%;
+    border-bottom: 4px solid #034694;
 }
 
 header img {
@@ -28,6 +29,7 @@ header img {
 nav {
     background-color: #05438a;
     padding: 0 5%;
+    border-bottom: 4px solid #034694;
 }
 
 nav ul {
@@ -71,6 +73,55 @@ nav a.aktivan {
 
 .padajuci:hover .podmeni {
     display: block;
+}
+
+.podmeni .ima-podmeni {
+    position: relative;
+}
+
+.podmeni .pod-podmeni {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    background-color: #02244f;
+    min-width: 245px;
+    border-left: 1px solid #0a4a99;
+    z-index: 150;
+}
+
+.podmeni .ima-podmeni:hover .pod-podmeni {
+    display: block;
+}
+
+nav a:hover,
+nav a.aktivan,
+.podmeni li:hover > a,
+.pod-podmeni li:hover > a {
+    background-color: #011836;
+}
+
+.tabela-predmeta {
+    width: 100%;
+    max-width: 720px;
+    border-collapse: collapse;
+    margin: 15px 0 28px 0;
+    background-color: #0d1117;
+}
+
+.tabela-predmeta th, .tabela-predmeta td {
+    border: 1px solid #30363d;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.tabela-predmeta th {
+    background-color: #034694;
+    color: #ffffff;
+}
+
+.tabela-predmeta tr:nth-child(even) td {
+    background-color: #131922;
 }
 
 article {
