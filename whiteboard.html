@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>IPI Akademija Tuzla - Whiteboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html"><img src="slike/logo-ipi.png" alt="IPI Akademija Tuzla"></a>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">Početna</a></li>
+
+            <li class="padajuci">
+                <a href="#">O studiju &#9662;</a>
+                <ul class="podmeni">
+                    <li class="ima-podmeni">
+                        <a href="trogodisnji.html">Trogodišnji studij &#9656;</a>
+                        <ul class="pod-podmeni">
+                            <li><a href="trogodisnji.html#it">Informacione tehnologije</a></li>
+                            <li><a href="trogodisnji.html#tk">Tržišne komunikacije</a></li>
+                            <li><a href="trogodisnji.html#spim">Savremeno poslovanje i informatički menadžment</a></li>
+                        </ul>
+                    </li>
+                    <li class="ima-podmeni">
+                        <a href="cetverogodisnji.html">Četverogodišnji studij &#9656;</a>
+                        <ul class="pod-podmeni">
+                            <li><a href="cetverogodisnji.html#ir">Informatika i računarstvo</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="padajuci">
+                <a href="#" class="aktivan">Student Fun Zone &#9662;</a>
+                <ul class="podmeni">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Whiteboard</a></li>
+                    <li><a href="visualboard.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+<article>
+        <h2 class="bingo-naslov">Interaktivni Whiteboard</h2>
+
+        <div class="toolbar">
+            <label for="colorPicker">Boja:</label>
+            <input type="color" id="colorPicker" value="#000000">
+
+            <label for="brushSize">Četka:</label>
+            <input type="range" id="brushSize" min="1" max="20" value="3">
+
+            <button type="button" id="eraserBtn">Briši</button>
+            <button type="button" id="clearBtn">Čista ploča</button>
+            <button type="button" id="saveBtn">Snimi</button>
+        </div>
+
+        <canvas id="board" width="900" height="500"></canvas>
+    </article>
+
+    <footer>
+        <p>&copy; 2026 IPI Akademija Tuzla. Sva prava zadržana.</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById("board");
+        const ctx = canvas.getContext("2d");
+
+        const colorPicker = document.getElementById("colorPicker");
+        const brushSize = document.getElementById("brushSize");
+        const clearBtn = document.getElementById("clearBtn");
+        const saveBtn = document.getElementById("saveBtn");
+        const eraserBtn = document.getElementById("eraserBtn");
+
+        let drawing = false;
+        let currentColor = colorPicker.value;
+        let isErasing = false;
+
+        function startDraw(e) {
+            drawing = true;
+            draw(e);
+        }
+
+        function endDraw() {
+            drawing = false;
+            ctx.beginPath();
+        }
+
+        function draw(e) {
+            if (!drawing) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+
+            const clientX = e.clientX || e.touches?.[0]?.clientX;
+            const clientY = e.clientY || e.touches?.[0]?.clientY;
+
+            const x = (clientX - rect.left) * scaleX;
+            const y = (clientY - rect.top) * scaleY;
+
+            ctx.lineWidth = brushSize.value;
+            ctx.lineCap = "round";
+            ctx.strokeStyle = isErasing ? "#FFFFFF" : currentColor;
+
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        canvas.addEventListener("mousedown", startDraw);
+        canvas.addEventListener("mouseup", endDraw);
+        canvas.addEventListener("mousemove", draw);
+
+        canvas.addEventListener("touchstart", startDraw);
+        canvas.addEventListener("touchmove", (e) => {
+            draw(e);
+            e.preventDefault();
+        });
+        canvas.addEventListener("touchend", endDraw);
+
+        colorPicker.addEventListener("input", () => {
+            currentColor = colorPicker.value;
+            isErasing = false;
+        });
+
+        eraserBtn.addEventListener("click", () => {
+            isErasing = !isErasing;
+            eraserBtn.textContent = isErasing ? "Piši" : "Briši";
+        });
+
+        clearBtn.addEventListener("click", () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+
+        saveBtn.addEventListener("click", () => {
+            const image = canvas.toDataURL("image/png");
+            const link = document.createElement("a");
+            link.href = image;
+            link.download = "moj_crtez.png";
+            link.click();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>IPI Akademija Tuzla - Kanban Board</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html"><img src="slike/logo-ipi.png" alt="IPI Akademija Tuzla"></a>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">Početna</a></li>
+
+            <li class="padajuci">
+                <a href="#">O studiju &#9662;</a>
+                <ul class="podmeni">
+                    <li class="ima-podmeni">
+                        <a href="trogodisnji.html">Trogodišnji studij &#9656;</a>
+                        <ul class="pod-podmeni">
+                            <li><a href="trogodisnji.html#it">Informacione tehnologije</a></li>
+                            <li><a href="trogodisnji.html#tk">Tržišne komunikacije</a></li>
+                            <li><a href="trogodisnji.html#spim">Savremeno poslovanje i informatički menadžment</a></li>
+                        </ul>
+                    </li>
+                    <li class="ima-podmeni">
+                        <a href="cetverogodisnji.html">Četverogodišnji studij &#9656;</a>
+                        <ul class="pod-podmeni">
+                            <li><a href="cetverogodisnji.html#ir">Informatika i računarstvo</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="padajuci">
+                <a href="#" class="aktivan">Student Fun Zone &#9662;</a>
+                <ul class="podmeni">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Whiteboard</a></li>
+                    <li><a href="visualboard.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <article>
+        <h2 class="bingo-naslov">Kanban ploča</h2>
+
+        <div class="toolbar">
+            <button type="button" id="addTaskBtn">Dodaj zadatak</button>
+            <button type="button" id="saveBoardBtn">Snimi</button>
+            <button type="button" id="clearBoardBtn">Očisti ploču</button>
+        </div>
+
+        <div id="taskModal" class="modal">
+            <div class="modal-content">
+                <h3>Dodaj zadatak</h3>
+                <input type="text" id="taskInput" placeholder="Vaš zadatak..." />
+                <div class="modal-buttons">
+                    <button type="button" id="modalAdd">Dodaj</button>
+                    <button type="button" id="modalCancel">Poništi</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="clearModal" class="modal">
+            <div class="modal-content">
+                <h3>Očisti cijelu ploču?</h3>
+                <p>Ova se radnja ne može poništiti.</p>
+                <div class="modal-buttons">
+                    <button type="button" id="clearYes">Očisti</button>
+                    <button type="button" id="clearNo">Poništi</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="board">
+            <div class="column" data-status="todo">
+                <h2>To Do</h2>
+                <div class="taskList"></div>
+            </div>
+
+            <div class="column" data-status="progress">
+                <h2>In Progress</h2>
+                <div class="taskList"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <h2>Done</h2>
+                <div class="taskList"></div>
+            </div>
+        </div>
+    </article>
+
+    <footer>
+        <p>&copy; 2026 IPI Akademija Tuzla. Sva prava zadržana.</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById("taskModal");
+        const taskInput = document.getElementById("taskInput");
+
+        document.getElementById("addTaskBtn").addEventListener("click", () => {
+            modal.style.display = "block";
+            taskInput.value = "";
+            taskInput.focus();
+        });
+
+        document.getElementById("modalAdd").addEventListener("click", () => {
+            let text = taskInput.value.trim();
+            if (text === "") return;
+
+            const task = createTask(text);
+            document.querySelector('[data-status="todo"] .taskList').appendChild(task);
+
+            modal.style.display = "none";
+        });
+
+        document.getElementById("modalCancel").addEventListener("click", () => {
+            modal.style.display = "none";
+        });
+
+        function createTask(text) {
+            const task = document.createElement("div");
+            task.classList.add("task");
+            task.textContent = text;
+
+            task.draggable = true;
+
+            task.addEventListener("dragstart", () => {
+                task.classList.add("dragging");
+            });
+
+            task.addEventListener("dragend", () => {
+                task.classList.remove("dragging");
+            });
+
+            return task;
+        }
+
+        document.querySelectorAll(".taskList").forEach(list => {
+            list.addEventListener("dragover", e => {
+                e.preventDefault();
+                const dragging = document.querySelector(".dragging");
+                list.appendChild(dragging);
+            });
+        });
+
+        const clearModal = document.getElementById("clearModal");
+
+        document.getElementById("clearBoardBtn").addEventListener("click", () => {
+            clearModal.style.display = "block";
+        });
+
+        document.getElementById("clearYes").addEventListener("click", () => {
+            document.querySelectorAll(".taskList").forEach(list => list.innerHTML = "");
+            clearModal.style.display = "none";
+        });
+
+        document.getElementById("clearNo").addEventListener("click", () => {
+            clearModal.style.display = "none";
+        });
+
+        window.addEventListener("click", e => {
+            if (e.target === clearModal) {
+                clearModal.style.display = "none";
+            }
+            if (e.target === modal) {
+                modal.style.display = "none";
+            }
+        });
+
+        document.getElementById("saveBoardBtn").addEventListener("click", () => {
+            html2canvas(document.body).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "kanban_board.png";
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        });
+
+        const script = document.createElement("script");
+        script.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+        document.body.appendChild(script);
+    </script>
+</body>
+</html>

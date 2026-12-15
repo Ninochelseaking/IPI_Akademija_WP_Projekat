@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>IPI Akademija Tuzla - Visual Board</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html"><img src="slike/logo-ipi.png" alt="IPI Akademija Tuzla"></a>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">Početna</a></li>
+
+            <li class="padajuci">
+                <a href="#">O studiju &#9662;</a>
+                <ul class="podmeni">
+                    <li class="ima-podmeni">
+                        <a href="trogodisnji.html">Trogodišnji studij &#9656;</a>
+                        <ul class="pod-podmeni">
+                            <li><a href="trogodisnji.html#it">Informacione tehnologije</a></li>
+                            <li><a href="trogodisnji.html#tk">Tržišne komunikacije</a></li>
+                            <li><a href="trogodisnji.html#spim">Savremeno poslovanje i informatički menadžment</a></li>
+                        </ul>
+                    </li>
+                    <li class="ima-podmeni">
+                        <a href="cetverogodisnji.html">Četverogodišnji studij &#9656;</a>
+                        <ul class="pod-podmeni">
+                            <li><a href="cetverogodisnji.html#ir">Informatika i računarstvo</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="padajuci">
+                <a href="#" class="aktivan">Student Fun Zone &#9662;</a>
+                <ul class="podmeni">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Whiteboard</a></li>
+                    <li><a href="visualboard.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <article>
+        <h2 class="bingo-naslov">Student Fun Zone - Visual Board</h2>
+
+        <div class="toolbar">
+            <button type="button" id="addNoteBtn">+ Post It</button>
+            <button type="button" id="addImageBtn">+ Slika</button>
+            <button type="button" id="addQuoteBtn">+ Citat</button>
+            <button type="button" id="saveBtn">Snimi</button>
+            <button type="button" id="clearBtn">Očisti ploču</button>
+        </div>
+
+        <div id="board" class="visual-board"></div>
+    </article>
+
+    <footer>
+        <p>&copy; 2026 IPI Akademija Tuzla. Sva prava zadržana.</p>
+    </footer>
+
+    <script>
+        const board = document.getElementById("board");
+        const addNoteBtn = document.getElementById("addNoteBtn");
+        const addImageBtn = document.getElementById("addImageBtn");
+        const addQuoteBtn = document.getElementById("addQuoteBtn");
+        const saveBtn = document.getElementById("saveBtn");
+        const clearBtn = document.getElementById("clearBtn");
+
+        const colors = ["color1", "color2", "color3", "color4", "color5", "color6"];
+
+        const sampleImages = [
+            "slike/rick.png",
+            "slike/princ.png",
+            "slike/dumbledore.png",
+        ];
+
+        const sampleQuotes = [
+            "“Happiness can be found even in the darkest of times, if one only remembers to turn on the light.” – Albus Dumbledore",
+            "“Words are, in my not-so-humble opinion, our most inexhaustible source of magic. Capable of both inflicting injury, and remedying it.” – Albus Dumbledore",
+            "“It is only with the heart that one can see rightly; what is essential is invisible to the eye.” – Antoine de Saint-Exupéry's"
+        ];
+
+        function makeDraggable(el) {
+            let offsetX, offsetY;
+
+            const delBtn = document.createElement("button");
+            delBtn.textContent = "📌";
+            delBtn.className = "delete-btn";
+            el.appendChild(delBtn);
+
+            delBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                el.remove();
+            });
+
+            el.addEventListener("mousedown", dragStart);
+
+            function dragStart(e) {
+                if (e.target === delBtn) return;
+                offsetX = e.clientX - el.offsetLeft;
+                offsetY = e.clientY - el.offsetTop;
+                document.addEventListener("mousemove", drag);
+                document.addEventListener("mouseup", dragEnd);
+            }
+
+            function drag(e) {
+                e.preventDefault();
+                el.style.left = e.clientX - offsetX + "px";
+                el.style.top = e.clientY - offsetY + "px";
+            }
+
+            function dragEnd() {
+                document.removeEventListener("mousemove", drag);
+                document.removeEventListener("mouseup", dragEnd);
+            }
+        }
+
+        addNoteBtn.addEventListener("click", () => {
+            const note = document.createElement("div");
+            note.className = "note " + colors[Math.floor(Math.random() * colors.length)];
+            note.contentEditable = "true";
+            note.style.left = Math.random() * 500 + "px";
+            note.style.top = Math.random() * 300 + "px";
+            note.textContent = "Napiši nešto...";
+            makeDraggable(note);
+            board.appendChild(note);
+        });
+
+        addImageBtn.addEventListener("click", () => {
+            const div = document.createElement("div");
+            div.className = "pinned-img";
+            div.style.left = Math.random() * 400 + "px";
+            div.style.top = Math.random() * 250 + "px";
+            const img = document.createElement("img");
+            img.src = sampleImages[Math.floor(Math.random() * sampleImages.length)];
+            div.appendChild(img);
+            makeDraggable(div);
+            board.appendChild(div);
+        });
+
+        addQuoteBtn.addEventListener("click", () => {
+            const q = document.createElement("div");
+            q.className = "quote";
+            q.textContent = sampleQuotes[Math.floor(Math.random() * sampleQuotes.length)];
+            q.style.left = Math.random() * 400 + "px";
+            q.style.top = Math.random() * 250 + "px";
+            q.contentEditable = "true";
+            makeDraggable(q);
+            board.appendChild(q);
+        });
+
+        saveBtn.addEventListener("click", saveBoard);
+
+        function saveBoard() {
+            const items = [];
+            document.querySelectorAll("#board > div").forEach((el) => {
+                const data = {
+                    type: el.classList.contains("note")
+                        ? "note"
+                        : el.classList.contains("quote")
+                        ? "quote"
+                        : "image",
+                    className: el.className,
+                    html: el.innerHTML,
+                    left: el.style.left,
+                    top: el.style.top,
+                };
+                items.push(data);
+            });
+            localStorage.setItem("visionBoardItems", JSON.stringify(items));
+            alert("Ploča je snimljena!");
+        }
+
+        function loadBoard() {
+            const data = localStorage.getItem("visionBoardItems");
+            if (!data) return;
+            const items = JSON.parse(data);
+            items.forEach((item) => {
+                const div = document.createElement("div");
+                div.className = item.className;
+                div.style.left = item.left;
+                div.style.top = item.top;
+                div.innerHTML = item.html;
+                if (item.type !== "image") div.contentEditable = "true";
+                makeDraggable(div);
+                board.appendChild(div);
+            });
+        }
+        loadBoard();
+
+        clearBtn.addEventListener("click", () => {
+            if (confirm("Očistiti ploču?")) {
+                board.innerHTML = "";
+                localStorage.removeItem("visionBoardItems");
+            }
+        });
+    </script>
+</body>
+</html>
