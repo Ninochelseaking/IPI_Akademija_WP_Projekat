@@ -50,7 +50,6 @@
             <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
     </nav>
-
     <article>
         <div id="contentToConvert">
             <h2 class="bingo-naslov">BINGO</h2>
@@ -101,8 +100,8 @@
             </p>
         </div>
 
-        <div class="bingo-btn">
-            <button onclick="generatePDF()">Preuzmi kao PDF</button>
+        <div class="bingo-btntxt">
+            <button class="bingo-btn" onclick="generatePDF()">Preuzmi kao PDF</button>
         </div>
     </article>
 
@@ -115,7 +114,7 @@
             const element = document.getElementById('contentToConvert');
 
             const options = {
-                margin: 0.25,
+                margin: 1,
                 filename: 'Bingo.pdf',
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: { scale: 2 },

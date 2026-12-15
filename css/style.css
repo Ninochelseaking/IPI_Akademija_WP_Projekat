@@ -160,17 +160,17 @@ article a:hover {
 
 .bingo-tabela {
     width: 100%;
-    max-width: 720px;
+    max-width: 680px;
     border-collapse: collapse;
-    margin: 8px auto;
+    margin: 15px auto;
     background-color: #0d1117;
     table-layout: fixed;
 }
 
 .bingo-tabela td {
     border: 1px solid #30363d;
-    padding: 4px 6px;
-    font-size: 11.5px;
+    padding: 10px 8px;
+    font-size: 13px;
     text-align: center;
     vertical-align: middle;
 }
@@ -180,9 +180,79 @@ article a:hover {
 }
 
 .bingo-opis,
-.bingo-btn {
+.bingo-btntxt {
     text-align: center;
-    margin-top: 12px;
+    margin-top: 8px;
+}
+
+.bingo-btn {
+    background-color: #02244f;
+    color: #ffffff;
+    border: 1px solid #30363d;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.kviz-uvod {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 20px auto;
+}
+
+.kviz-tabela {
+    width: 100%;
+    max-width: 720px;
+    border-collapse: collapse;
+    margin: 15px auto;
+    background-color: #0d1117;
+}
+
+.kviz-tabela td {
+    border: 1px solid #30363d;
+    padding: 16px 20px;
+    text-align: left;
+}
+
+.kviz-tabela h3 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+}
+
+.kviz-tabela label {
+    display: inline-block;
+    margin: 3px 0;
+    cursor: pointer;
+}
+
+.kviz-btntxt {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.kviz-btn {
+    background-color: #02244f;
+    color: #ffffff;
+    border: 1px solid #30363d;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.kviz-btn:hover {
+    background-color: #034694;
+}
+
+.kviz-rezultat {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #58a6ff;
 }
 
 footer {
