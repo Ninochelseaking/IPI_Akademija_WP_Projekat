@@ -158,6 +158,33 @@ article a:hover {
     margin-right: 6px;
 }
 
+.bingo-tabela {
+    width: 100%;
+    max-width: 720px;
+    border-collapse: collapse;
+    margin: 8px auto;
+    background-color: #0d1117;
+    table-layout: fixed;
+}
+
+.bingo-tabela td {
+    border: 1px solid #30363d;
+    padding: 4px 6px;
+    font-size: 11.5px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.bingo-naslov{
+    text-align: center;
+}
+
+.bingo-opis,
+.bingo-btn {
+    text-align: center;
+    margin-top: 12px;
+}
+
 footer {
     background-color: #0d1117;
     color: #9aa4b0;
