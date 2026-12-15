@@ -143,12 +143,19 @@ article a:hover {
     text-decoration: underline;
 }
 
-article img {
+.slika-studenti {
     display: block;
     margin: 25px auto;
     width: 75%;
     max-width: 750px;
     border-radius: 6px;
+}
+
+.ikona-mreze {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    margin-right: 6px;
 }
 
 footer {
