@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>IPI Akademija Tuzla - Akvarijum</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <header>
+        <a href="index.html"><img src="slike/logo-ipi.png" alt="IPI Akademija Tuzla"></a>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">Početna</a></li>
+
+            <li class="padajuci">
+                <a href="#">O studiju &#9662;</a>
+                <ul class="podmeni">
+                    <li class="ima-podmeni">
+                        <a href="trogodisnji.html">Trogodišnji studij &#9656;</a>
+                        <ul class="pod-podmeni">
+                            <li><a href="trogodisnji.html#it">Informacione tehnologije</a></li>
+                            <li><a href="trogodisnji.html#tk">Tržišne komunikacije</a></li>
+                            <li><a href="trogodisnji.html#spim">Savremeno poslovanje i informatički menadžment</a></li>
+                        </ul>
+                    </li>
+                    <li class="ima-podmeni">
+                        <a href="cetverogodisnji.html">Četverogodišnji studij &#9656;</a>
+                        <ul class="pod-podmeni">
+                            <li><a href="cetverogodisnji.html#ir">Informatika i računarstvo</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="padajuci">
+                <a href="#" class="aktivan">Student Fun Zone &#9662;</a>
+                <ul class="podmeni">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Whiteboard</a></li>
+                    <li><a href="visualboard.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <article>
+        <h2 class="bingo-naslov">Interaktivni Akvarijum</h2>
+
+        <div class="toolbar">
+            <select id="vrstaRibe" class="akv-select">
+                <option value="slike/akvarijum/sjekirica.png|Sjekirica|povrsina">Sjekirica (Površina)</option>
+                <option value="slike/akvarijum/leptir.png|Riba leptir|povrsina">Riba leptir (Površina)</option>
+                <option value="slike/akvarijum/skalar.png|Skalar|sredina">Skalar (Sredina)</option>
+                <option value="slike/akvarijum/diskus.png|Diskus|sredina">Diskus (Sredina)</option>
+                <option value="slike/akvarijum/som.png|Som|dno">Som (Dno)</option>
+                <option value="slike/akvarijum/botija.png|Botija|dno">Botija (Dno)</option>
+            </select>
+            <button type="button" id="dodajRibuBtn">+ Dodaj ribu</button>
+
+            <select id="vrstaDekoracije" class="akv-select">
+                <option value="slike/akvarijum/moai.png|Moai kip">Moai kip</option>
+                <option value="slike/akvarijum/brod.png|Piratski brod">Piratski brod</option>
+                <option value="slike/akvarijum/amfora.png|Amfora">Amfora</option>
+                <option value="slike/akvarijum/ronioc.png|Ronioc">Ronioc</option>
+                <option value="slike/akvarijum/kamen.png|Kamen">Kamen</option>
+                <option value="slike/akvarijum/trava1.png|Trava 1">Trava 1</option>
+                <option value="slike/akvarijum/trava2.png|Trava 2">Trava 2</option>
+            </select>
+            <button type="button" id="dodajDekorBtn">+ Dodaj dekoraciju</button>
+
+            <label for="bojaVode">Boja vode:</label>
+            <input type="color" id="bojaVode" value="#0a4a7a"></input>
+            <label for="bojaPijeska">Boja pijeska:</label>
+            <input type="color" id="bojaPijeska" value="#d6b676">
+        </div>
+
+        <div class="toolbar">
+            <button type="button" id="nahraniBtn">Nahrani ribe</button>
+            <button type="button" id="sortirajBtn">Sortiraj u zone</button>
+            <button type="button" id="sacuvajLocalBtn">Sačuvaj</button>
+            <button type="button" id="isprazniBtn">Isprazni akvarijum</button>
+            <button type="button" id="snimiPngBtn">Snimi kao PNG</button>
+            <button type="button" id="snimiPdfBtn">Snimi kao PDF</button>
+            <button type="button" id="posaljiMailBtn">Pošalji mailom</button>
+        </div>
+
+        <div class="akv-status">Uhranjenost riba: <strong id="uhranjenostTekst">100%</strong>
+        </div>
+
+        <div id="akvarijum" class="akvarijum-okvir">
+            <div class="akv-zona zona-povrsina"><span>Površina</span></div>
+            <div class="akv-zona zona-sredina"><span>Sredina</span></div>
+            <div class="akv-zona zona-dno"><span>Dno</span></div>
+
+            <div class="mjehuric m1"></div>
+            <div class="mjehuric m2"></div>
+            <div class="mjehuric m3"></div>
+            <div class="mjehuric m4"></div>
+            <div class="mjehuric m5"></div>
+
+            <div id="pijesak" class="akv-pijesak"></div>
+        </div>
+    </article>
+
+    <div id="imeModal" class="modal">
+        <div class="modal-content">
+            <h3>Daj ime svojoj ribi</h3>
+            <p id="odabranaRibaTekst" style="color:#9aa4b0; margin:5px 0;"></p>
+            <input type="text" id="imeRibeInput" placeholder="npr. Oskar, Nemo..."></input>
+            <div class="modal-buttons">
+                <button type="button" id="potvrdiImeBtn">Ubaci u akvarijum</button>
+                <button type="button" id="otkaziImeBtn">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="clearAkvModal" class="modal">
+        <div class="modal-content">
+            <h3>Isprazniti cijeli akvarijum?</h3>
+            <p style="color:#9aa4b0;">Izbacit će se voda, pijesak, sve ribe i dekoracije.</p>
+            <div class="modal-buttons">
+                <button type="button" id="clearAkvYes" style="background-color:#b62324;">Isprazni</button>
+                <button type="button" id="clearAkvNo">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mailModal" class="modal">
+        <div class="modal-content">
+            <h3>Pošalji mailom</h3>
+            <p style="color:#9aa4b0;">Unesite e-mail adresu primaoca:</p>
+            <input type="email" id="mailInput" placeholder="npr. jovanovicninocfc@gmail.com" />
+            <div class="modal-buttons">
+                <button type="button" id="mailSendBtn">Pošalji</button>
+                <button type="button" id="mailCancelBtn">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 IPI Akademija Tuzla. Sva prava zadržana.</p>
+    </footer>
+
+    <script>
+        const akvarijum = document.getElementById("akvarijum");
+        const pijesak = document.getElementById("pijesak");
+        const vrstaRibe = document.getElementById("vrstaRibe");
+        const vrstaDekoracije = document.getElementById("vrstaDekoracije");
+        const bojaVode = document.getElementById("bojaVode");
+        const bojaPijeska = document.getElementById("bojaPijeska");
+        const isprazniBtn = document.getElementById("isprazniBtn");
+        const uhranjenostTekst = document.getElementById("uhranjenostTekst");
+
+        const imeModal = document.getElementById("imeModal");
+        const imeRibeInput = document.getElementById("imeRibeInput");
+        const odabranaRibaTekst = document.getElementById("odabranaRibaTekst");
+        const clearAkvModal = document.getElementById("clearAkvModal");
+        const mailModal = document.getElementById("mailModal");
+        const mailInput = document.getElementById("mailInput");
+
+        let jePrazan = false;
+        let uhranjenost = 100;
+
+        function postaviBojuVode(boja) {
+            if (jePrazan) return;
+            akvarijum.style.background = `linear-gradient(180deg, ${boja} 0%, #041d33 100%)`;
+        }
+
+        function postaviBojuPijeska(boja) {
+            pijesak.style.background = boja;
+        }
+
+        postaviBojuVode(bojaVode.value);
+        postaviBojuPijeska(bojaPijeska.value);
+
+        bojaVode.addEventListener("input", () => {
+            postaviBojuVode(bojaVode.value);
+        });
+
+        bojaPijeska.addEventListener("input", () => {
+            postaviBojuPijeska(bojaPijeska.value);
+        });
+
+        function osvjeziUhranjenost() {
+            uhranjenostTekst.textContent = uhranjenost + "%";
+            if (uhranjenost <= 30) {
+                uhranjenostTekst.style.color = "#f85149";
+            } else if (uhranjenost <= 60) {
+                uhranjenostTekst.style.color = "#f0b429";
+            } else {
+                uhranjenostTekst.style.color = "#3fb950";
+            }
+        }
+
+        setInterval(() => {
+            const brojRiba = document.querySelectorAll(".akv-riba").length;
+            if (!jePrazan && brojRiba > 0 && uhranjenost > 0) {
+                uhranjenost--;
+                osvjeziUhranjenost();
+            }
+        }, 2000);
+
+        function makeDraggable(el) {
+            let offsetX, offsetY;
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.textContent = "✖";
+            delBtn.className = "akv-delete-btn";
+            el.appendChild(delBtn);
+
+            delBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                el.remove();
+            });
+
+            el.addEventListener("mousedown", dragStart);
+
+            function dragStart(e) {
+                if (e.target === delBtn) return;
+                el.dataset.vuceSe = "da";
+                offsetX = e.clientX - el.offsetLeft;
+                offsetY = e.clientY - el.offsetTop;
+                document.addEventListener("mousemove", drag);
+                document.addEventListener("mouseup", dragEnd);
+            }
+
+            function drag(e) {
+                e.preventDefault();
+                let noviX = e.clientX - offsetX;
+                let noviY = e.clientY - offsetY;
+
+                if (noviX < 0) noviX = 0;
+                if (noviY < 0) noviY = 0;
+                if (noviX > akvarijum.clientWidth - el.offsetWidth) noviX = akvarijum.clientWidth - el.offsetWidth;
+                if (noviY > akvarijum.clientHeight - el.offsetHeight) noviY = akvarijum.clientHeight - el.offsetHeight;
+
+                el.style.left = noviX + "px";
+                el.style.top = noviY + "px";
+            }
+
+            function dragEnd() {
+                el.dataset.vuceSe = "ne";
+                document.removeEventListener("mousemove", drag);
+                document.removeEventListener("mouseup", dragEnd);
+            }
+        }
+
+        function visinaZaZonu(zona) {
+            if (zona === "povrsina") return 30 + Math.random() * 80;
+            if (zona === "sredina")  return 185 + Math.random() * 90;
+            return 355 + Math.random() * 55;
+        }
+
+        function kreirajRibu(slika, naziv, ime, zona, left, top) {
+            const el = document.createElement("div");
+            el.className = "akv-stavka akv-riba";
+            el.dataset.tip = "riba";
+            el.dataset.slika = slika;
+            el.dataset.naziv = naziv;
+            el.dataset.ime = ime;
+            el.dataset.zona = zona;
+            el.dataset.vuceSe = "ne";
+            el.dataset.smjer = Math.random() > 0.5 ? "desno" : "lijevo";
+
+            el.style.left = left !== undefined ? left : (40 + Math.random() * 650) + "px";
+            el.style.top = top !== undefined ? top : visinaZaZonu(zona) + "px";
+
+            el.innerHTML = `<span class="riba-ime">${ime}</span><img src="${slika}" alt="${naziv}" class="akv-slika" draggable="false">`;
+            makeDraggable(el);
+            akvarijum.appendChild(el);
+        }
+
+        setInterval(() => {
+            if (jePrazan) return;
+
+            document.querySelectorAll(".akv-riba").forEach(riba => {
+                if (riba.dataset.vuceSe === "da") return;
+
+                let x = riba.offsetLeft;
+                const maxX = akvarijum.clientWidth - riba.offsetWidth;
+                const slikaEl = riba.querySelector(".akv-slika");
+
+                if (riba.dataset.smjer === "desno") {
+                    x = x + 2;
+                    if (x >= maxX) riba.dataset.smjer = "lijevo";
+                    if (slikaEl) slikaEl.style.transform = "scaleX(-1)";
+                } else {
+                    x = x - 2;
+                    if (x <= 0) riba.dataset.smjer = "desno";
+                    if (slikaEl) slikaEl.style.transform = "scaleX(1)";
+                }
+
+                riba.style.left = x + "px";
+            });
+        }, 40);
+
+        function kreirajDekoraciju(slika, naziv, left, top) {
+            const el = document.createElement("div");
+            el.className = "akv-stavka akv-dekor";
+            el.dataset.tip = "dekor";
+            el.dataset.slika = slika;
+            el.dataset.naziv = naziv;
+
+            el.style.left = left !== undefined ? left : (30 + Math.random() * 700) + "px";
+            el.style.top = top !== undefined ? top : "405px";
+
+            el.innerHTML = `<img src="${slika}" alt="${naziv}" class="akv-slika akv-dekor-slika" draggable="false">`;
+            makeDraggable(el);
+            akvarijum.appendChild(el);
+        }
+
+        document.getElementById("dodajRibuBtn").addEventListener("click", () => {
+            if (jePrazan) {
+                alert("Akvarijum je prazan! Prvo kliknite 'Napuni akvarijum'.");
+                return;
+            }
+            const [slika, naziv] = vrstaRibe.value.split("|");
+            odabranaRibaTekst.textContent = `Odabrana vrsta: ${naziv}`;
+            imeRibeInput.value = "";
+            imeModal.style.display = "block";
+            imeRibeInput.focus();
+        });
+
+        document.getElementById("potvrdiImeBtn").addEventListener("click", () => {
+            const [slika, naziv, zona] = vrstaRibe.value.split("|");
+            const ime = imeRibeInput.value.trim() || naziv;
+            kreirajRibu(slika, naziv, ime, zona);
+            imeModal.style.display = "none";
+        });
+
+        document.getElementById("otkaziImeBtn").addEventListener("click", () => {
+            imeModal.style.display = "none";
+        });
+
+        document.getElementById("dodajDekorBtn").addEventListener("click", () => {
+            if (jePrazan) {
+                alert("Akvarijum je prazan! Prvo kliknite 'Napuni akvarijum'.");
+                return;
+            }
+            const [slika, naziv] = vrstaDekoracije.value.split("|");
+            kreirajDekoraciju(slika, naziv);
+        });
+
+        document.getElementById("sortirajBtn").addEventListener("click", () => {
+            document.querySelectorAll(".akv-riba").forEach(riba => {
+                riba.style.top = visinaZaZonu(riba.dataset.zona) + "px";
+            });
+        });
+
+        document.getElementById("nahraniBtn").addEventListener("click", () => {
+            if (jePrazan) {
+                alert("Akvarijum je prazan! Prvo kliknite 'Napuni akvarijum'.");
+                return;
+            }
+            uhranjenost = 100;
+            osvjeziUhranjenost();
+
+            for (let i = 0; i < 10; i++) {
+                const hrana = document.createElement("div");
+                hrana.className = "akv-hrana";
+                hrana.style.left = (40 + Math.random() * (akvarijum.clientWidth - 80)) + "px";
+                hrana.style.animationDelay = (Math.random() * 0.6) + "s";
+                akvarijum.appendChild(hrana);
+
+                setTimeout(() => hrana.remove(), 4000);
+            }
+        });
+
+        function isprazniAkvarijum() {
+            jePrazan = true;
+            document.querySelectorAll(".akv-stavka, .akv-hrana").forEach(el => el.remove());
+            akvarijum.style.background = "";
+            akvarijum.classList.add("akvarijum-prazan");
+            isprazniBtn.textContent = "Napuni akvarijum";
+            uhranjenost = 100;
+            osvjeziUhranjenost();
+            localStorage.removeItem("akvarijumPodaci");
+        }
+
+        function napuniAkvarijum() {
+            jePrazan = false;
+            akvarijum.classList.remove("akvarijum-prazan");
+            postaviBojuVode(bojaVode.value);
+            postaviBojuPijeska(bojaPijeska.value);
+            isprazniBtn.textContent = "Isprazni akvarijum";
+        }
+
+        isprazniBtn.addEventListener("click", () => {
+            if (jePrazan) {
+                napuniAkvarijum();
+            } else {
+                clearAkvModal.style.display = "block";
+            }
+        });
+
+        document.getElementById("clearAkvYes").addEventListener("click", () => {
+            isprazniAkvarijum();
+            clearAkvModal.style.display = "none";
+        });
+
+        document.getElementById("clearAkvNo").addEventListener("click", () => {
+            clearAkvModal.style.display = "none";
+        });
+
+        document.getElementById("sacuvajLocalBtn").addEventListener("click", () => {
+            const stavke = [];
+            document.querySelectorAll(".akv-stavka").forEach(el => {
+                stavke.push({
+                    tip: el.dataset.tip,
+                    slika: el.dataset.slika,
+                    naziv: el.dataset.naziv,
+                    ime: el.dataset.ime || "",
+                    zona: el.dataset.zona || "",
+                    left: el.style.left,
+                    top: el.style.top
+                });
+            });
+
+            const podaci = {
+                bojaVode: bojaVode.value,
+                bojaPijeska: bojaPijeska.value,
+                uhranjenost: uhranjenost,
+                jePrazan: jePrazan,
+                stavke: stavke
+            };
+
+            localStorage.setItem("akvarijumPodaci", JSON.stringify(podaci));
+            alert("Akvarijum je sačuvan!");
+        });
+
+        function ucitajAkvarijum() {
+            const sacuvano = localStorage.getItem("akvarijumPodaci");
+            if (!sacuvano) return;
+
+            const podaci = JSON.parse(sacuvano);
+            if (podaci.jePrazan) {
+                isprazniAkvarijum();
+                return;
+            }
+            if (podaci.bojaVode) {
+                bojaVode.value = podaci.bojaVode;
+                postaviBojuVode(podaci.bojaVode);
+            }
+            if (podaci.bojaPijeska) {
+                bojaPijeska.value = podaci.bojaPijeska;
+                postaviBojuPijeska(podaci.bojaPijeska);
+            }
+            if (podaci.uhranjenost !== undefined) {
+                uhranjenost = podaci.uhranjenost;
+                osvjeziUhranjenost();
+            }
+
+            podaci.stavke.forEach(item => {
+                if (item.tip === "riba") {
+                    kreirajRibu(item.slika, item.naziv, item.ime, item.zona, item.left, item.top);
+                } else {
+                    kreirajDekoraciju(item.slika, item.naziv, item.left, item.top);
+                }
+            });
+        }
+        ucitajAkvarijum();
+
+        document.getElementById("snimiPngBtn").addEventListener("click", () => {
+            html2canvas(akvarijum).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "moj_akvarijum.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        });
+
+        document.getElementById("snimiPdfBtn").addEventListener("click", () => {
+            const options = {
+                margin: 0.3,
+                filename: "Moj_Akvarijum.pdf",
+                image: { type: "jpeg", quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: "in", format: "letter", orientation: "landscape" }
+            };
+            html2pdf().set(options).from(akvarijum).save();
+        });
+
+        document.getElementById("posaljiMailBtn").addEventListener("click", () => {
+            mailInput.value = "";
+            mailModal.style.display = "block";
+            mailInput.focus();
+        });
+
+        document.getElementById("mailSendBtn").addEventListener("click", () => {
+            const email = mailInput.value.trim();
+            if (!email) {
+                alert("Molimo unesite e-mail adresu.");
+                return;
+            }
+            const subject = encodeURIComponent("IPI Akademija - Moj Akvarijum");
+            const body = encodeURIComponent("Pozdrav,\n\nŠaljem moj interaktivni akvarijum napravljen na IPI Akademiji Tuzla!");
+            window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+            mailModal.style.display = "none";
+        });
+
+        document.getElementById("mailCancelBtn").addEventListener("click", () => {
+            mailModal.style.display = "none";
+        });
+
+        window.addEventListener("click", (e) => {
+            if (e.target === imeModal) imeModal.style.display = "none";
+            if (e.target === clearAkvModal) clearAkvModal.style.display = "none";
+            if (e.target === mailModal) mailModal.style.display = "none";
+        });
+    </script>
+</body>
+</html>
