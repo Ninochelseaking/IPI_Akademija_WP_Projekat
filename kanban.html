@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>IPI Akademija Tuzla - Kanban Board</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
     <header>
@@ -57,6 +58,8 @@
             <button type="button" id="addTaskBtn">Dodaj zadatak</button>
             <button type="button" id="saveBoardBtn">Snimi</button>
             <button type="button" id="clearBoardBtn">Očisti ploču</button>
+            <button type="button" id="snimiPdfBtn">Snimi kao PDF</button>
+            <button type="button" id="posaljiMailBtn">Pošalji mailom</button>
         </div>
 
         <div id="taskModal" class="modal">
@@ -98,6 +101,18 @@
             </div>
         </div>
     </article>
+
+    <div id="mailModal" class="modal">
+        <div class="modal-content">
+            <h3>Pošalji mailom</h3>
+            <p style="color:#9aa4b0;">Unesite e-mail adresu primaoca:</p>
+            <input type="email" id="mailInput" placeholder="npr. jovanovicninocfc@gmail.com" />
+            <div class="modal-buttons">
+                <button type="button" id="mailSendBtn">Pošalji</button>
+                <button type="button" id="mailCancelBtn">Poništi</button>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <p>&copy; 2026 IPI Akademija Tuzla. Sva prava zadržana.</p>
@@ -189,6 +204,47 @@
         const script = document.createElement("script");
         script.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
         document.body.appendChild(script);
+
+        document.getElementById("snimiPdfBtn").addEventListener("click", () => {
+            const kanbanPloca = document.querySelector(".board");
+            const options = {
+                margin: 0.3,
+                filename: "Kanban_Board.pdf",
+                image: { type: "jpeg", quality: 0.98 },
+                html2canvas: { scale: 2, scrollY: 0, scrollX: 0, backgroundColor: "#0d1117" },
+                jsPDF: { unit: "in", format: "a3", orientation: "landscape" }
+            };
+            html2pdf().set(options).from(kanbanPloca).save();
+        });
+
+        const mailModal = document.getElementById("mailModal");
+        const mailInput = document.getElementById("mailInput");
+
+        document.getElementById("posaljiMailBtn").addEventListener("click", () => {
+            mailInput.value = "";
+            mailModal.style.display = "block";
+            mailInput.focus();
+        });
+
+        document.getElementById("mailSendBtn").addEventListener("click", () => {
+            const email = mailInput.value.trim();
+            if (!email) {
+                alert("Molimo unesite e-mail adresu.");
+                return;
+            }
+            const subject = encodeURIComponent("IPI Akademija - Kanban Board");
+            const body = encodeURIComponent("Pozdrav,\n\nŠaljem moj Kanban Board napravljen na IPI Akademiji Tuzla.");
+            window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+            mailModal.style.display = "none";
+        });
+
+        document.getElementById("mailCancelBtn").addEventListener("click", () => {
+            mailModal.style.display = "none";
+        });
+
+        window.addEventListener("click", (e) => {
+            if (e.target === mailModal) mailModal.style.display = "none";
+        });
     </script>
 </body>
 </html>

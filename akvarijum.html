@@ -484,8 +484,8 @@
                 margin: 0.3,
                 filename: "Moj_Akvarijum.pdf",
                 image: { type: "jpeg", quality: 0.98 },
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: "in", format: "letter", orientation: "landscape" }
+                html2canvas: { scale: 2, scrollY: 0, scrollX: 0 },
+                jsPDF: { unit: "in", format: "A3", orientation: "landscape" }
             };
             html2pdf().set(options).from(akvarijum).save();
         });
